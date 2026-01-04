@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lăng Hoàng Mã Chiến 25000080 K70A2</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- GIỮ NGUYÊN CSS GIAO DIỆN PASTEL ĐẸP MẮT CŨ --- */
+        :root {
+            --bg-color: #f0f8ff; 
+            --primary-color: #a0e7e5; 
+            --secondary-color: #b4f8c8;
+            --accent-color: #2e86de; 
+            --text-color: #2d3436;
+            --white: #ffffff;
+            --radius: 20px; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Hero Section */
+        .hero { display: flex; align-items: center; justify-content: space-between; min-height: 90vh; padding: 50px 0; }
+        .hero-text { flex: 1; padding-right: 50px; }
+        .hero-text h1 { font-size: 3.5rem; margin-bottom: 10px; font-weight: 700; }
+        .hero-text h2 { font-size: 1.5rem; color: var(--accent-color); margin-bottom: 20px; font-weight: 400; }
+        .hero-badges { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+        .badge { background-color: var(--white); padding: 8px 20px; border-radius: 50px; font-size: 0.9rem; border: 1px solid var(--primary-color); box-shadow: 0 4px 15px rgba(160, 231, 229, 0.4); }
+        
+        .hero-image { flex: 1; position: relative; }
+        .hero-image img { width: 100%; height: 500px; object-fit: cover; object-position: center top; border-radius: 200px 200px 20px 20px; box-shadow: 20px 20px 0px var(--primary-color); }
+
+        section { padding: 60px 0; }
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 40px; color: var(--accent-color); text-transform: uppercase; letter-spacing: 2px; border-bottom: 2px solid var(--primary-color); display: inline-block; padding-bottom: 10px; }
+        .center-wrapper { text-align: center; margin-bottom: 50px; }
+
+        /* Goals & Reflection */
+        .content-box { background: var(--white); padding: 40px; border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        .content-box h3 { color: var(--accent-color); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+
+        /* Projects Grid */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .project-card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: flex; flex-direction: column; padding: 25px; border-top: 5px solid var(--primary-color); transition: transform 0.3s; }
+        .project-card:hover { transform: translateY(-5px); }
+        
+        .card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .chapter-badge { background: var(--secondary-color); padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; color: #006266; }
+        .project-icon { font-size: 1.5rem; color: var(--accent-color); }
+        
+        .project-info h3 { margin-bottom: 10px; font-size: 1.2rem; }
+        .project-info p { font-size: 0.95rem; color: #636e72; margin-bottom: 20px; }
+
+        .btn-preview { margin-top: auto; display: inline-block; background-color: var(--primary-color); color: #000; padding: 10px 25px; text-align: center; border-radius: 50px; text-decoration: none; font-weight: 600; cursor: pointer; transition: 0.3s; border: none; width: 100%; }
+        .btn-preview:hover { background-color: var(--secondary-color); }
+
+        /* Modal */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); backdrop-filter: blur(5px); }
+        .modal-content { background-color: #fff; margin: 3% auto; padding: 20px; border-radius: var(--radius); width: 85%; height: 85%; position: relative; display: flex; flex-direction: column; }
+        .close-btn { align-self: flex-end; font-size: 28px; cursor: pointer; margin-bottom: 10px; }
+        iframe.doc-frame { width: 100%; height: 100%; border: none; border-radius: 10px; background-color: #eee; }
+
+        /* Footer & Contact */
+        .contact-section { background-color: var(--white); margin-top: 50px; padding: 60px 0; border-radius: 50px 50px 0 0; }
+        .contact-wrapper { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; text-align: center; }
+        .social-links a { display: inline-flex; width: 40px; height: 40px; background: var(--primary-color); align-items: center; justify-content: center; border-radius: 50%; margin: 0 10px; color: #333; text-decoration: none; }
+        footer { text-align: center; padding: 20px; background: var(--white); font-size: 0.9rem; }
+
+        @media (max-width: 768px) { .hero { flex-direction: column-reverse; text-align: center; } .hero-text { padding-right: 0; margin-top: 30px; } }
+    </style>
+</head>
+<body>
+
+    <header class="container hero">
+        <div class="hero-text">
+            <h2>Xin chào, tôi là</h2>
+            <h1>Lăng Hoàng Mã Chiến</h1> 
+            <p style="font-size: 1.2rem; margin-bottom: 15px;">Sinh viên ngành <b>Toán - Tin</b></p>
+            <p>VNU University of Science (HUS)</p>
+            
+            <div class="hero-badges">
+                <span class="badge"><i class="fas fa-calculator"></i> Toán học</span>
+                <span class="badge"><i class="fas fa-code"></i> Lập trình</span>
+                <span class="badge"><i class="fas fa-robot"></i> Trí tuệ nhân tạo</span>
+                <span class="badge"><i class="fas fa-camera"></i> Nhiếp ảnh</span>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="avatar.jpg" alt="Chân dung">
+        </div>
+    </header>
+
+    <section class="container">
+        <div class="center-wrapper">
+            <h2 class="section-title">Mục Tiêu & Định Hướng</h2>
+        </div>
+        
+        <div class="content-box">
+            <h3><i class="fas fa-bullseye"></i> Mục tiêu Portfolio</h3>
+            <p>Dự án này được thực hiện nhằm hoàn thành bài tập môn "Nhập môn Công nghệ phần mềm & Trí tuệ nhân tạo", với mục đích:</p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>Thể hiện các <b>kỹ năng số</b> đã học được trong suốt học kỳ.</li>
+                <li>Lưu trữ các sản phẩm cá nhân để dễ dàng truy cập, đánh giá và chia sẻ.</li>
+                <li>Xây dựng hồ sơ năng lực số (Digital Portfolio) phục vụ cho công việc gia sư và học tập sau này.</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h3><i class="fas fa-road"></i> Định hướng phát triển</h3>
+            <p>Với nền tảng Toán - Tin vững chắc, tôi mong muốn áp dụng tư duy logic và công nghệ AI để tối ưu hóa việc dạy và học, cũng như phát triển các sản phẩm phần mềm hữu ích.</p>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="center-wrapper">
+            <h2 class="section-title">Tổng Hợp Bài Tập Thực Hành</h2>
+            <p>Tích hợp các bài tập tính điểm cuối kì từ Bài 1 đến Bài 6.</p>
+        </div>
+
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div class="card-header">
+                    <span class="chapter-badge">Bài 1 - Bài tập 1 của mục 1.4</span>
+                    <i class="fas fa-folder-tree project-icon"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Thao tác cơ bản với tệp tin và thư mục</h3>
+                    <p>Thiết kế cấu trúc thư mục logic để tổ chức tài liệu học tập & Quy tắc đặt tên tệp.</p>
+                </div>
+                <button class="btn-preview" onclick="openModal('https://docs.google.com/document/d/1e2GgN565H0jtv0GqDwym933SCq7F7rykhhCBUSQAzw8/edit?usp=sharing')">
+                    <i class="fas fa-eye"></i> Xem minh họa
+                </button>
+            </div>
+
+            <div class="project-card">
+                <div class="card-header">
+                    <span class="chapter-badge">Bài 2 - Bài tập 2 của mục 2.4:</span>
+                    <i class="fas fa-search project-icon"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Tìm kiếm & Đánh giá thông tin học thuật</h3>
+                    <p>Sử dụng toán tử tìm kiếm nâng cao (site:, filetype:...) và đánh giá độ tin cậy của nguồn tin.</p>
+                </div>
+                <button class="btn-preview" onclick="openModal('https://docs.google.com/document/d/1YM0bd2CehwLJ6pypXswjqj5_KYXiCofKwpsQ7XniYOo/edit?usp=sharing')">
+                    <i class="fas fa-eye"></i> Xem kết quả
+                </button>
+            </div>
+
+            <div class="project-card">
+                <div class="card-header">
+                    <span class="chapter-badge">Bài 3 - Bài tập 2 của mục 3.4:</span>
+                    <i class="fas fa-robot project-icon"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Viết Prompt hiệu quả cho các tác vụ học tập</h3>
+                    <p>So sánh kết quả giữa Prompt ban đầu (kém) và Prompt đã cải thiện theo nguyên tắc.</p>
+                </div>
+                <button class="btn-preview" onclick="openModal('https://docs.google.com/document/d/14J6tWjvXdxI-208fJe7nCK65XZHgtmZPALF-5X8tuiw/edit?usp=sharing')">
+                    <i class="fas fa-eye"></i> Xem so sánh
+                </button>
+            </div>
+
+            <div class="project-card">
+                <div class="card-header">
+                    <span class="chapter-badge">Bài 4 - Bài tập 3 của mục 4.4</span>
+                    <i class="fas fa-users project-icon"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</h3>
+                    <p>Kế hoạch dự án nhóm (hoặc gia đình), phân công nhiệm vụ và theo dõi tiến độ.</p>
+                </div>
+                <button class="btn-preview" onclick="openModal('https://docs.google.com/document/d/e/LINK_BAI_4/pub?embedded=true')">
+                    <i class="fas fa-eye"></i> Xem kế hoạch
+                </button>
+            </div>
+
+            <div class="project-card">
+                <div class="card-header">
+                    <span class="chapter-badge">Bài 5 - Bài tập 2 của mục 5.4</span>
+                    <i class="fas fa-video project-icon"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Sử dụng Al tạo sinh để hỗ trợ sáng tạo nội dung</h3>
+                    <p>Video ngắn giải thích khái niệm hoặc sản phẩm số được hỗ trợ bởi công cụ AI.</p>
+                </div>
+                <button class="btn-preview" onclick="openModal('https://docs.google.com/document/d/e/LINK_BAI_5/pub?embedded=true')">
+                    <i class="fas fa-play-circle"></i> Xem sản phẩm
+                </button>
+            </div>
+
+            <div class="project-card">
+                <div class="card-header">
+                    <span class="chapter-badge">Bài 6 - Bài tập 4 của mục 6.4</span>
+                    <i class="fas fa-scale-balanced project-icon"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Sử dụng Al có trách nhiệm trong học tập và nghiên cứu</h3>
+                    <p>Bộ nguyên tắc cá nhân (5-7 quy tắc) về liêm chính học thuật khi dùng AI.</p>
+                </div>
+                <button class="btn-preview" onclick="openModal('https://docs.google.com/document/d/e/LINK_BAI_6/pub?embedded=true')">
+                    <i class="fas fa-file-contract"></i> Xem nguyên tắc
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="container" style="background-color: #fff; border-radius: 20px; padding: 40px;">
+        <div class="center-wrapper">
+            <h2 class="section-title">Tổng Kết (Conclusion)</h2>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <p><b>Chia sẻ trải nghiệm:</b> Quá trình thực hiện dự án Portfolio này đã giúp tôi hệ thống hóa lại toàn bộ kiến thức về công nghệ và AI đã học.</p>
+            <br>
+            <p><b>Kiến thức tâm đắc nhất:</b>Là một sinh viên Toán - Tin, tôi nhận ra rằng AI cũng giống như một hàm số f(x): kết quả đầu ra phụ thuộc hoàn toàn vào chất lượng đầu vào. Qua bài tập chương 3, tôi hiểu rằng việc giao tiếp với AI không chỉ là đặt câu hỏi, mà là tư duy thuật toán: cần bối cảnh rõ ràng, ràng buộc cụ thể và quy trình từng bước. Kỹ năng này không chỉ giúp tôi khai thác tốt ChatGPT/Gemini hiện tại mà còn là nền tảng tư duy quan trọng cho việc lập trình và tương tác với các hệ thống tự động hóa trong tương lai.</p>
+            <br>
+            <p><b>Thách thức:</b> Việc tích hợp các bài tập rời rạc vào một trang web thống nhất là một thử thách thú vị, đòi hỏi tư duy sắp xếp và thiết kế.</p>
+        </div>
+    </section>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">×</span>
+            <iframe id="docViewer" class="doc-frame" src=""></iframe>
+        </div>
+    </div>
+
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Thông tin liên hệ</h2>
+            <div class="contact-wrapper">
+                <div>
+                    <p><i class="fas fa-user-graduate"></i> Lăng Hoàng Mã Chiến</p>
+                    <p><i class="fas fa-phone"></i> 0961 830 574</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 182 Lương Thế Vinh, KTX Mễ Trì</p>
+                </div>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/link.eira.242206" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/link_298/" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div style="margin-top: 30px; height: 300px; border-radius: 20px; overflow: hidden;">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.6976216790924!2d105.79895031476286!3d20.98822098601997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135acc6bdc7c003%3A0x6b48325d20d7539c!2zS8O9IHRoYyB4w6EgTeG7hSBUcsOs!5e0!3m2!1svi!2s!4v1680000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Portfolio - [VNU1001_E251006] Nhập môn CNS và ứng dụng TTNT .</p>
+    </footer>
+
+    <script>
+        const modal = document.getElementById("projectModal");
+        const docViewer = document.getElementById("docViewer");
+
+        function openModal(link) {
+            if(!link || link.includes('LINK_BAI')) {
+                alert("Lỗi hiển thị!");
+                return;
+            }
+            docViewer.src = link;
+            modal.style.display = "block";
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+            docViewer.src = "";
+            document.body.style.overflow = "auto";
+        }
+        window.onclick = function(event) { if (event.target == modal) closeModal(); }
+    </script>
+</body>
+</html>
